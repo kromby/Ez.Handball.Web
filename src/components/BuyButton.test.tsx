@@ -52,13 +52,14 @@ test("disables with a budget reason when unaffordable", async () => {
   expect(btn).toHaveAttribute("title", expect.stringMatching(/budget/i));
 });
 
-test("is enabled and labelled with the price when buyable", async () => {
+test("is enabled and labelled plainly 'Buy' when buyable — the price is shown elsewhere, not repeated", async () => {
   mockBackend();
   vi.spyOn(api, "buyPlayer").mockResolvedValue({ squad: { flavor: "fantasy", players: [], budgetUsed: { amount: 0, currency: "ISK" }, remainingBudget: { amount: 0, currency: "ISK" }, squadValue: { amount: 0, currency: "ISK" } }, gameweek: { appliedToGameweek: 3, currentGameweekLocked: false } });
   renderBtn({ playerId: "p2", position: "GK", price: { amount: 12_000_000, currency: "ISK" } });
   const btn = await screen.findByRole("button");
   expect(btn).toBeEnabled();
-  expect(btn).toHaveTextContent(/12M ISK/);
+  expect(btn).toHaveTextContent(/^Buy$/);
+  expect(btn).not.toHaveTextContent(/12M ISK/);
 });
 
 test("toasts the rule message when buy is rejected with a 422 violation", async () => {

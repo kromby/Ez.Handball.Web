@@ -35,10 +35,10 @@ describe("PlayerToken", () => {
     expect(onSelect).toHaveBeenCalledWith("p-1");
   });
 
-  it("renders an empty ghost slot linking to the player hub when no player", () => {
+  it("renders an empty ghost slot linking to the player hub filtered to its position when no player", () => {
     renderTok(<PlayerToken code="LP" x={50} y={40} onSelect={vi.fn()} />);
     expect(screen.getByText("LP")).toBeInTheDocument();
-    expect(screen.getByRole("link")).toHaveAttribute("href", "/players");
+    expect(screen.getByRole("link")).toHaveAttribute("href", "/players?position=LP");
   });
 
   it("shows the club logo instead of the ball when a logo is known", () => {

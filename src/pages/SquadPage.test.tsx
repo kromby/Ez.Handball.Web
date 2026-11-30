@@ -63,11 +63,10 @@ describe("SquadPage", () => {
     expect(await screen.findByText("Lúkas Dahl")).toBeInTheDocument();
   });
 
-  it("renders ghost slots linking to the market when the squad is empty", async () => {
+  it("renders ghost slots linking to the market filtered to each slot's position when the squad is empty", async () => {
     renderPage({ ...squad, players: [] });
-    await waitFor(() => expect(screen.getAllByRole("link").length).toBeGreaterThan(0));
-    const links = screen.getAllByRole("link");
-    expect(links.some((l) => l.getAttribute("href") === "/players")).toBe(true);
+    expect(await screen.findByRole("link", { name: /Add a GK/ })).toHaveAttribute("href", "/players?position=GK");
+    expect(screen.getByRole("link", { name: /Add a CB/ })).toHaveAttribute("href", "/players?position=CB");
   });
 
   it("shows the current-gameweek strip", async () => {
